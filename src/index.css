@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/effect-creative";
+@import "swiper/css/pagination";
+
+@layer base {
+  :root {
+    --bg: #0F0B08;
+    --bg2: #13100C;
+    --bg3: #110E0A;
+    --bg4: #161209;
+    --amber: #C9A84C;
+    --gold: #D4AF65;
+    --rust: #C47B5A;
+    --sage: #8B9E6B;
+    --cream: #F5EDD8;
+    --gray: #8A7A6A;
+    --card: #1A1510;
+    --border: rgba(201, 168, 76, 0.16);
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--cream);
+    font-family: 'EB Garamond', Georgia, serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg);
+    animation: bgBreath 10s ease-in-out infinite;
+  }
+
+  @keyframes bgBreath {
+    0%, 100% { background-color: #0F0B08; }
+    33% { background-color: #110E0A; }
+    66% { background-color: #0D0A07; }
+  }
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-josefin {
+  font-family: 'Josefin Sans', sans-serif;
+}
+
+.font-garamond {
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+/* Subtle film grain */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+}
+
+/* Subtle scanlines */
+.scanlines-overlay {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(201, 168, 76, 0.014) 3px,
+    rgba(201, 168, 76, 0.014) 6px
+  );
+}
+
+/* Atelier Bronze Card with Mouse Radial Shine */
+.bronze-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.25s ease;
+}
+
+.bronze-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 168, 76, 0.09),
+    transparent 65%
+  );
+}
+
+.bronze-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber), var(--rust), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.bronze-card:hover {
+  border-color: rgba(201, 168, 76, 0.38);
+  box-shadow: 0 12px 40px rgba(201, 168, 76, 0.09);
+}
+
+.bronze-card:hover::before {
+  opacity: 1;
+}
+
+.bronze-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Holographic gold shimmer on cert cards */
+@keyframes holoPan {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.cert-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 168, 76, 0.06),
+    rgba(196, 123, 90, 0.05),
+    rgba(212, 175, 101, 0.04),
+    transparent
+  );
+  background-size: 300% 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: holoPan 4s linear infinite;
+}
+
+.cert-shimmer:hover::before {
+  opacity: 1;
+}
+
+/* Ticker */
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 26s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Swiper */
+.folio-swiper {
+  padding-top: 6px !important;
+  padding-bottom: 44px !important;
+  overflow: visible !important;
+}
+
+.folio-swiper .swiper-pagination-bullet {
+  width: 22px;
+  height: 2px;
+  border-radius: 0;
+  background: rgba(201, 168, 76, 0.25);
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.folio-swiper .swiper-pagination-bullet-active {
+  width: 48px;
+  background: linear-gradient(90deg, var(--amber), var(--rust));
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--amber), var(--rust));
+  border-radius: 3px;
+}
